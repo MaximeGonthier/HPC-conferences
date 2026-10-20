@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this list, please cite it as below."
+title: "HPC-conferences: a list of HPC and distributed computing conferences with deadlines and acceptance rates"
+type: dataset
+authors:
+  - family-names: Gonthier
+    given-names: Maxime
+    orcid: "https://orcid.org/0000-0003-3306-0483"
+repository-code: "https://github.com/MaximeGonthier/HPC-conferences"
+url: "https://github.com/MaximeGonthier/HPC-conferences"
+keywords:
+  - high performance computing
+  - distributed computing
+  - conferences
+  - deadlines
+  - acceptance rates
