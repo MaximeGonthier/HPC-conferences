@@ -11,7 +11,7 @@ Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections 
 Deadlines last checked 2026-10-20 (see [Sources](#sources) for latest additions).
 Deadlines are Anywhere on Earth (AoE) unless noted.
 
-Each deadline and date links to the page it was read from.
+Each deadline, conference location and date links to the page it was read from.
 
 Conferences are sorted by their next main paper deadline, earliest first. The list only shows upcoming calls: once a conference's deadline passes, it is replaced by its next edition. When that edition's deadlines are not announced yet, the Deadline column gives the previous edition's deadline for reference, and the conference is sorted as if its next deadline falls on the same date one year later.
 
@@ -21,7 +21,7 @@ Conferences are sorted by their next main paper deadline, earliest first. The li
 
 | Conference | Deadline | When | Where | Homepage | Acceptance rate (previous edition) |
 |---|---|---|---|---|---|
-| MLSys 2027 | <picture><img alt="Closing soon" src="https://img.shields.io/badge/Closing_soon-orange"></picture><br>[Paper: Oct 30, 2026, 12:00 PM PDT (19:00 UTC; no abstract deadline)](https://mlsys.org/Conferences/2027/Dates "Dates page, Paper Submission Deadline")<br>[The CFP says 20:00 UTC](https://mlsys.org/Conferences/2027/CallForResearchPapers "Call for Research Papers, Paper submission deadline") | [June 21-25, 2027](https://mlsys.org/Conferences/2027/Dates "Dates page, MLSys 2027 Meeting Dates") | [Bellevue, WA, USA](https://mlsys.org/ "Home page, header") | [Website](https://mlsys.org/) | N/A |
+| MLSys 2027 | <picture><img alt="Closing soon" src="https://img.shields.io/badge/Closing_soon-orange"></picture><br>[Paper: Oct 30, 2026, 12:00 PM PDT](https://mlsys.org/Conferences/2027/Dates "Dates page, Paper Submission Deadline") | [June 21-25, 2027](https://mlsys.org/Conferences/2027/Dates "Dates page, MLSys 2027 Meeting Dates") | [Bellevue, WA, USA](https://mlsys.org/ "Home page, header") | [Website](https://mlsys.org/) | N/A |
 | ICPE 2027 | <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture><br>[Research track: abstract Nov 9, paper Nov 16, 2026](https://icpe2027.spec.org/important-dates/ "Important Dates, Research Track") | [May 24-28, 2027](https://icpe2027.spec.org/ "Home page") | Gothenburg, Sweden | [Website](https://icpe2027.spec.org/) | N/A |
 | CCGrid 2027 | <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture><br>[Abstract: Nov 24, 2026<br>Paper: Dec 1, 2026](https://hpcclab.org/ccgrid27/ "Home page, Important Dates") | [May 24-27, 2027](https://hpcclab.org/ccgrid27/ "Home page, header block") | Dallas-Fort Worth, Texas, USA | [Website](https://hpcclab.org/ccgrid27/) | N/A |
 | ICS 2027 | <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture><br>[Abstract: Dec 1, 2026<br>Paper: Dec 7, 2026<br>(single cycle)](https://klab-ai3.github.io/ics2027/calls-cfp.html "Call for Papers, Important Dates") | [June 5-11, 2027 (ACM FCRC week)](https://klab-ai3.github.io/ics2027/calls-cfp.html "Call for Papers, conference dates and location") | Atlanta, Georgia, USA (part of ACM FCRC 2027) | [Website](https://klab-ai3.github.io/ics2027/) | N/A ([ICS 2026](https://csconfstats.xoveexu.com/conferences/ics/2026/): 102 accepted, submissions not reported)<br>[ICS 2025](https://csconfstats.xoveexu.com/conferences/ics/2025/): 25.9% (83/320) |
