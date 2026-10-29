@@ -1,23 +1,23 @@
 # HPC-conferences
 
-A list of High Performance Computing and distributed computing conferences, with deadlines and acceptance rates.
+A list of High Performance Computing conferences (HPC) or conferences with HPC related work published there, with deadlines and acceptance rates.
+Updated every day through github actions.
 
-Maintained by [Maxime Gonthier](https://github.com/MaximeGonthier). Corrections and additions are welcome via issues or pull requests. To cite this list, use the "Cite this repository" button on GitHub.
+Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections and additions are welcome via issues or pull requests. To cite this list, use the "Cite this repository" button on GitHub.
 
 > [!WARNING]
-> This list is compiled by hand and may contain errors or be out of date. Always check the official call for papers before submitting. The maintainer is not responsible for missed deadlines.
+> This list may contain errors. Always check the official call for papers. The maintainer is not responsible for missed deadlines.
 
-Deadlines last checked 2026-10-20 (see [Sources](#sources) for later additions); badges as of 2026-10-24. Deadlines are Anywhere on Earth (AoE) unless noted.
+Deadlines last checked 2026-10-20 (see [Sources](#sources) for latest additions).
+Deadlines are Anywhere on Earth (AoE) unless noted.
 
-Each deadline and date has a [source] link to the page it was read from; hover over the link to see where on that page. Acceptance rates link to the [cs-conf-stats](https://github.com/Xovee/cs-conf-stats) page for that edition.
+Each deadline and date has a [source] link to the page it was read from.
 
-Conferences are sorted by their next main paper deadline (not the abstract deadline), earliest first. The list only shows upcoming calls: once a conference's deadline passes, it is replaced by its next edition. When that edition's deadlines are not announced yet, the Deadline column gives the previous edition's deadline for reference, and the conference is sorted as if its next deadline falls on the same date one year later. Conferences whose deadline could not be verified are listed last.
+Conferences are sorted by their next main paper deadline, earliest first. The list only shows upcoming calls: once a conference's deadline passes, it is replaced by its next edition. When that edition's deadlines are not announced yet, the Deadline column gives the previous edition's deadline for reference, and the conference is sorted as if its next deadline falls on the same date one year later.
 
-Each Deadline cell starts with a badge:
-
-- <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture>: the call for papers is out and the paper deadline is more than two weeks away.
-- <picture><img alt="Closing soon" src="https://img.shields.io/badge/Closing_soon-orange"></picture>: the paper deadline is within two weeks (the abstract deadline may be earlier).
-- <picture><img alt="Not yet announced" src="https://img.shields.io/badge/Not_yet_announced-lightgrey"></picture>: the next edition's deadline is not announced yet.
+- <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture>: the call for papers is out
+- <picture><img alt="Closing soon" src="https://img.shields.io/badge/Closing_soon-orange"></picture>: the call for papers is out and the paper deadline is within two weeks
+- <picture><img alt="Not yet announced" src="https://img.shields.io/badge/Not_yet_announced-lightgrey"></picture>: deadline not yet announced
 
 | Conference | Deadline | When | Where | Homepage | Acceptance rate (previous edition) |
 |---|---|---|---|---|---|
@@ -51,29 +51,5 @@ Each Deadline cell starts with a badge:
 | SIGMETRICS 2028 (fall) | <picture><img alt="Not yet announced" src="https://img.shields.io/badge/Not_yet_announced-lightgrey"></picture><br>Not announced<br>SIGMETRICS 2027 fall was abstract Oct 2, paper Oct 9, 2026 [[source]](https://www.sigmetrics.org/sigmetrics2027/ "SIGMETRICS 2027 home page, Important Dates (Fall)") | Not announced | Not announced | [Website](https://www.sigmetrics.org/) | 17.1% (82/479, [SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/)) |
 | PEARC27 | <picture><img alt="Not yet announced" src="https://img.shields.io/badge/Not_yet_announced-lightgrey"></picture><br>Not announced<br>PEARC26: not verified (the [EasyChair CFP](https://easychair.org/cfp/pearc26) listed Mar 16, 2026, but its date table is jumbled) | Not announced | Not announced | [Website](https://pearc.acm.org/) | N/A |
 
-N/A: the conference is not covered by cs-conf-stats.
-
-Notes: NeurIPS and EMNLP are not HPC venues; they are included for ML work.
-
-## Conferences without proceedings
-
-These conferences take abstracts for talks and posters instead of full papers, so they have no proceedings and no acceptance rate.
-
-| Conference | Deadline | When | Where | Homepage | Submissions |
-|---|---|---|---|---|---|
-| SIAM PP28 | <picture><img alt="Not yet announced" src="https://img.shields.io/badge/Not_yet_announced-lightgrey"></picture><br>Not announced (biennial; PP26 deadlines could not be verified) | Not announced | Not announced | [SIAM PP26](https://www.siam.org/conferences-events/siam-conferences/pp26/) | Minisymposium proposals, contributed talks and posters |
-
-## Sources
-
-- **Deadlines, dates and locations**
-  - Official websites (linked in the tables), plus the [ICS](https://www.ics-conference.org/) and [HPDC](https://www.hpdc.org/) series pages and the call-for-papers pages of [IPDPS](https://www.ipdps.org/), [SPAA 2027](https://spaa.acm.org/spaa-2027-call-for-papers/), [SC26](https://sc26.supercomputing.org/program/papers/), [ISC](https://isc-hpc.com/submissions/research-paper/), [FAST '27](https://www.usenix.org/conference/fast27/call-for-papers), [PPoPP 2027](https://ppopp27.sigplan.org/dates), [ICPP 2026](https://icpp2026.github.io/call-for-papers/), [eScience 2026](https://www.escience-conference.org/2026/call-for-papers), [HiPC 2026](https://hipc.org/papers/), [Euro-Par 2026](https://2026.euro-par.org/calls/papers) and [ICS 2027](https://klab-ai3.github.io/ics2027/calls-cfp.html). These take precedence when sources disagree.
-  - Updated 2026-10-19: ICS 2027 (replaces both ICS 2026 cycles; ICS 2027 has a single submission cycle).
-  - Updated 2026-10-20: ICDCS 2027, plus the next editions of every conference whose deadline had passed (2027 editions, and 2028 editions of FAST, EuroSys, SIGMETRICS summer and fall, PPoPP, SPAA cycle 1 and IPDPS). Only [FAST '28](https://www.usenix.org/conference/fast28) (dates and location), [Euro-Par 2027](https://2027.euro-par.org/) (dates and location), the [NeurIPS future meetings page](https://neurips.cc/Conferences/FutureMeetings) (region) and [HotCarbon](https://hotcarbon.org/) ("To be announced") had anything official; the others had no announcement yet.
-  - Added 2026-10-23: [MLSys 2027](https://mlsys.org/Conferences/2027/Dates) (research and industrial tracks share the deadline).
-  - Added 2026-10-17: [ICPE 2027](https://icpe2027.spec.org/important-dates/), [HotCarbon](https://hotcarbon.org/), [NeurIPS 2026](https://neurips.cc/Conferences/2026/Dates), and [EMNLP 2026](https://2026.emnlp.org/).
-  - [ccfddl/ccf-deadlines](https://github.com/ccfddl/ccf-deadlines), for cross-checking, time zones where the official site does not state one (IPDPS, SC, HPDC), the EuroSys 2027 spring deadlines, the Euro-Par 2026 dates and location, and the CLUSTER 2026 deadline (not shown on its website).
-  - [conferencedeadlines.com](https://www.conferencedeadlines.com/) was checked but has no entries for these conferences.
-  - The PEARC website blocks automated access, so the PEARC26 deadline could not be checked.
-  - The SIAM website blocks automated access, so the PP26 deadlines and submission types could not be checked.
-- **Acceptance rates**: [Xovee/cs-conf-stats](https://github.com/Xovee/cs-conf-stats), computed as accepted / submitted papers in the main track.
-- **Format**: inspired by [khairulislam/ML-conferences](https://github.com/khairulislam/ML-conferences).
+**Acceptance rates**: [Xovee/cs-conf-stats](https://github.com/Xovee/cs-conf-stats), computed as accepted / submitted papers in the main track.
+**Format**: inspired by [khairulislam/ML-conferences](https://github.com/khairulislam/ML-conferences).
