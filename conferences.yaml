@@ -1,0 +1,369 @@
+# The conference list. scripts/generate.py turns this file into the table in
+# README.md, and a GitHub Action reruns it every day so the status badges and
+# ordering stay current. Entries can be in any order: the table is sorted by
+# deadline. Edit this file, not the README table.
+#
+# Fields:
+#   name        Edition name with its year: "ICPE 2027", "SC27", "SPAA 2027 (cycle 2)".
+#   deadlines   Announced deadlines of this edition; the last one is the main paper deadline.
+#                 - {label: Abstract, date: 2026-11-09}
+#                 - {label: Paper, date: 2026-11-16, time: "12:00 PM PDT"}  # time optional (default AoE)
+#   source      Page the deadlines were read from: url, title (shown on hover).
+#   previous    Only when deadlines are not announced: the previous edition's deadline.
+#               text (shown), date (main deadline, used for sorting), url, title.
+#   pending     Optional link shown instead of "Not announced" (e.g. a dates page saying TBD).
+#   when        Conference dates: text, url, title. Omit if not announced.
+#   where       Location. Omit if not announced.
+#   homepage    This edition's page, shown as "Website" (or {text, url} for another label).
+#   website     Series-wide site, used when there is no homepage and once this edition's
+#               deadlines have passed.
+#   acceptance  Acceptance rate cell (Markdown). Defaults to N/A.
+#
+# Once the last deadline passes, the table shows the next edition as "Not yet
+# announced", with this edition's deadlines as the previous ones. When the next
+# edition is announced, update the entry: new name, deadlines, source, when,
+# where and homepage.
+
+- name: CCGrid 2027
+  deadlines:
+    - {label: Abstract, date: 2026-11-24}
+    - {label: Paper, date: 2026-12-01}
+  source:
+    url: https://hpcclab.org/ccgrid27/
+    title: Home page, Important Dates
+  when:
+    text: May 24-27, 2027
+    url: https://hpcclab.org/ccgrid27/
+    title: Home page, header block
+  where: Dallas-Fort Worth, Texas, USA
+  homepage: https://hpcclab.org/ccgrid27/
+  acceptance: N/A
+
+- name: CLUSTER 2027
+  previous:
+    text: CLUSTER 2026 was May 7, 2026
+    date: 2026-05-07
+    url: https://clustercomp.org/2026/papers/
+    title: CLUSTER 2026 Papers page, Important Dates
+  website: https://clustercomp.org/
+  acceptance: N/A
+
+- name: EMNLP 2027
+  previous:
+    text: EMNLP 2026 was ARR May 25, commitment Aug 2, 2026
+    date: 2026-05-25
+    url: https://2026.emnlp.org/
+    title: EMNLP 2026 home page, submission deadlines
+  homepage:
+    text: EMNLP 2026
+    url: https://2026.emnlp.org/
+  acceptance: "[EMNLP 2025](https://csconfstats.xoveexu.com/conferences/emnlp/2025/): 22.2%"
+
+- name: eScience 2027
+  previous:
+    text: eScience 2026 was Jun 9, 2026 (paper, extended)
+    date: 2026-06-09
+    url: https://www.escience-conference.org/2026/call-for-papers
+    title: eScience 2026 Call for Papers
+  website: https://www.escience-conference.org/
+  acceptance: N/A
+
+- name: Euro-Par 2027
+  previous:
+    text: Euro-Par 2026 was abstract Mar 6, paper Mar 13, 2026 (extended)
+    date: 2026-03-13
+    url: https://2026.euro-par.org/calls/papers
+    title: Euro-Par 2026 Call for Papers, Key Dates
+  when:
+    text: August 23-27, 2027
+    url: https://2027.euro-par.org/
+    title: Home page
+  where: Groningen, Netherlands
+  homepage: https://2027.euro-par.org/
+  acceptance: N/A
+
+- name: EuroSys 2028 (fall)
+  previous:
+    text: EuroSys 2027 fall was abstract Sep 17, paper Sep 24, 2026
+    date: 2026-09-24
+    url: https://2027.eurosys.org/cfp.html
+    title: EuroSys 2027 cfp.html, Important Dates (Fall Deadline)
+  website: https://www.eurosys.org/
+  acceptance: 19.1% ([EuroSys 2026](https://csconfstats.xoveexu.com/conferences/eurosys/2026/))
+
+- name: EuroSys 2028 (spring)
+  previous:
+    text: EuroSys 2027 spring was abstract May 7, paper May 14, 2026
+    date: 2026-05-14
+    url: https://2027.eurosys.org/cfp.html
+    title: EuroSys 2027 cfp.html, Important Dates (Spring Deadline)
+  website: https://www.eurosys.org/
+  acceptance: 19.1% ([EuroSys 2026](https://csconfstats.xoveexu.com/conferences/eurosys/2026/))
+
+- name: FAST 2028 (fall)
+  previous:
+    text: FAST 2027 fall was Sep 15, 2026 (paper)
+    date: 2026-09-15
+    url: https://www.usenix.org/conference/fast27/call-for-papers
+    title: FAST '27 Call for Papers, Fall Deadline
+  when:
+    text: February 28-March 1, 2028
+    url: https://www.usenix.org/conference/fast28
+    title: FAST '28 home page
+  where: Seattle, WA, USA
+  homepage: https://www.usenix.org/conference/fast28
+  acceptance: 17.4% ([FAST 2026](https://csconfstats.xoveexu.com/conferences/fast/2026/))
+
+- name: FAST 2028 (spring)
+  previous:
+    text: FAST 2027 spring was Mar 17, 2026
+    date: 2026-03-17
+    url: https://www.usenix.org/conference/fast27/call-for-papers
+    title: FAST '27 Call for Papers, Spring Deadline
+  when:
+    text: February 28-March 1, 2028
+    url: https://www.usenix.org/conference/fast28
+    title: FAST '28 home page
+  where: Seattle, WA, USA
+  homepage: https://www.usenix.org/conference/fast28
+  acceptance: 17.4% ([FAST 2026](https://csconfstats.xoveexu.com/conferences/fast/2026/))
+
+- name: HiPC 2027
+  previous:
+    text: HiPC 2026 was abstract Jul 1, paper Jul 8, 2026 (extended)
+    date: 2026-07-08
+    url: https://hipc.org/papers/
+    title: HiPC 2026 Papers page, deadlines
+  website: https://hipc.org/
+  acceptance: N/A
+
+- name: HotCarbon 2027
+  previous:
+    text: HotCarbon 2026 was May 18, 2026
+    date: 2026-05-18
+    url: https://hotcarbon.org/
+    title: Home page, HotCarbon 2026 submission deadline
+  when:
+    text: To be announced
+    url: https://hotcarbon.org/
+    title: "Home page, 2027 Edition: To be announced"
+  website: https://hotcarbon.org/
+  acceptance: N/A
+
+- name: HPDC 2027
+  previous:
+    text: HPDC 2026 was abstract Jan 29, paper Feb 5, 2026
+    date: 2026-02-05
+    url: https://hpdc.sci.utah.edu/2026/calls-cfp.html
+    title: HPDC 2026 Call for Papers, Important Dates
+  when:
+    text: June 5-11, 2027
+    url: https://dl.acm.org/conference/hpdc
+    title: ACM DL HPDC conference page, Upcoming Conferences
+  where: Atlanta, GA, USA
+  acceptance: 14.2% ([HPDC 2026](https://csconfstats.xoveexu.com/conferences/hpdc/2026/))
+
+- name: ICDCS 2027
+  previous:
+    text: ICDCS 2026 was Jan 21, 2026 (abstract and paper)
+    date: 2026-01-21
+    url: https://icdcs2026.icdcs.org/
+    title: ICDCS 2026 home page, Important Dates
+  pending:
+    text: TBD
+    url: https://icdcs2027.icdcs.org/
+    title: Home page, Important Dates
+  when:
+    text: July 5-8, 2027
+    url: https://icdcs2027.icdcs.org/
+    title: Home page, Welcome to IEEE ICDCS 2027
+  where: Melbourne, Australia
+  homepage: https://icdcs2027.icdcs.org/
+  acceptance: N/A
+
+- name: ICPE 2027
+  deadlines:
+    - {label: Abstract, date: 2026-11-09}
+    - {label: Paper, date: 2026-11-16}
+  source:
+    url: https://icpe2027.spec.org/important-dates/
+    title: Important Dates, Research Track
+  when:
+    text: May 24-28, 2027
+    url: https://icpe2027.spec.org/
+    title: Home page
+  where: Gothenburg, Sweden
+  homepage: https://icpe2027.spec.org/
+  acceptance: N/A
+
+- name: ICPP 2027
+  previous:
+    text: ICPP 2026 was abstract Apr 24, paper May 1, 2026
+    date: 2026-05-01
+    url: https://icpp2026.github.io/call-for-papers/
+    title: ICPP 2026 Call for Papers, Important Deadlines
+  when:
+    text: September 13-17, 2027
+    url: https://icpp2027.github.io/
+    title: Home page
+  where: Sapporo, Japan
+  homepage: https://icpp2027.github.io/
+  acceptance: N/A
+
+- name: ICS 2027
+  deadlines:
+    - {label: Abstract, date: 2026-12-01}
+    - {label: Paper, date: 2026-12-07}
+  source:
+    url: https://klab-ai3.github.io/ics2027/calls-cfp.html
+    title: Call for Papers, Important Dates
+  when:
+    text: June 5-11, 2027 (ACM FCRC week)
+    url: https://klab-ai3.github.io/ics2027/calls-cfp.html
+    title: Call for Papers, conference dates and location
+  where: Atlanta, Georgia, USA (part of ACM FCRC 2027)
+  homepage: https://klab-ai3.github.io/ics2027/
+  acceptance: "[ICS 2025](https://csconfstats.xoveexu.com/conferences/ics/2025/): 25.9%"
+
+- name: IPDPS 2028
+  previous:
+    text: IPDPS 2027 was abstract Oct 1, paper Oct 8, 2026
+    date: 2026-10-08
+    url: https://www.ipdps.org/ipdps2027/2027-call-for-papers.html
+    title: IPDPS 2027 CFP, intro and WHAT/WHERE TO SUBMIT
+  website: https://www.ipdps.org/
+  acceptance: 23.3% ([IPDPS 2026](https://csconfstats.xoveexu.com/conferences/ipdps/2026/))
+
+- name: ISC 2027
+  deadlines:
+    - {label: Abstract, date: 2026-12-14}
+    - {label: Paper, date: 2026-12-21}
+  source:
+    url: https://isc-hpc.com/submissions/research-paper/
+    title: Research Paper Submission, deadlines table
+  when:
+    text: June 7-11, 2027
+    url: https://isc-hpc.com/
+    title: "Home page, FAQ: When and where does ISC 2027 take place?"
+  where: Hamburg, Germany
+  website: https://isc-hpc.com/
+  acceptance: N/A
+
+- name: MLSys 2028
+  previous:
+    text: MLSys 2027 was Oct 30, 2026
+    date: 2026-10-30
+    url: https://mlsys.org/Conferences/2027/Dates
+    title: MLSys 2027 Dates page, Paper Submission Deadline
+  website: https://mlsys.org/
+  acceptance: N/A
+
+- name: NeurIPS 2027
+  previous:
+    text: NeurIPS 2026 was abstract May 4, paper May 6, 2026
+    date: 2026-05-06
+    url: https://neurips.cc/Conferences/2026/Dates
+    title: NeurIPS 2026 Dates page
+  where: Europe (city not announced)
+  website: https://neurips.cc/
+  acceptance: 25.7% ([NeurIPS 2026](https://csconfstats.xoveexu.com/conferences/neurips/2026/))
+
+- name: PEARC27
+  previous:
+    text: PEARC26 was January 2026
+    date: 2026-01-31
+    url: https://pearc.acm.org/pearc26/submission-guidelines/
+    title: PEARC26 Submission Guidelines
+  when:
+    text: July 11-15, 2027
+    url: https://pearc.acm.org/pearc27/
+    title: Home page
+  where: Raleigh, NC, USA
+  homepage: https://pearc.acm.org/pearc27/
+  website: https://pearc.acm.org/
+  acceptance: N/A
+
+- name: PPoPP 2028
+  previous:
+    text: PPoPP 2027 was Aug 3, 2026 (paper)
+    date: 2026-08-03
+    url: https://ppopp27.sigplan.org/dates
+    title: PPoPP 2027 Dates page, Paper submission due
+  website: https://sigplan.org/Conferences/PPoPP
+  acceptance: "N/A ([PPoPP 2026](https://csconfstats.xoveexu.com/conferences/ppopp/2026/): submissions not reported)"
+
+- name: SBAC-PAD 2027
+  previous:
+    text: SBAC-PAD 2026 was Jun 7, 2026
+    date: 2026-06-07
+    url: https://coco-arcos.github.io/sbac-pad2026/#important-dates
+    title: SBAC-PAD 2026 home page, Important Dates
+  acceptance: N/A
+
+- name: SC27
+  previous:
+    text: SC26 was abstract Apr 1, paper Apr 8, 2026
+    date: 2026-04-08
+    url: https://sc26.supercomputing.org/program/papers/
+    title: SC26 Papers page, Paper Submissions
+  website: https://supercomputing.org/
+  acceptance: "[SC25](https://csconfstats.xoveexu.com/conferences/sc/2025/): 21.7%"
+
+- name: SIGMETRICS 2027 (winter)
+  deadlines:
+    - {label: Abstract, date: 2027-01-04}
+    - {label: Paper, date: 2027-01-11}
+  source:
+    url: https://www.sigmetrics.org/sigmetrics2027/
+    title: Home page, Important Dates (Winter)
+  when:
+    text: June 7-11, 2027
+    url: https://www.sigmetrics.org/sigmetrics2027/
+    title: Home page, Welcome to ACM SIGMETRICS 2027
+  where: Atlanta, Georgia, USA
+  homepage: https://www.sigmetrics.org/sigmetrics2027/
+  website: https://www.sigmetrics.org/
+  acceptance: 17.1% ([SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/))
+
+- name: SIGMETRICS 2028 (fall)
+  previous:
+    text: SIGMETRICS 2027 fall was abstract Oct 2, paper Oct 9, 2026
+    date: 2026-10-09
+    url: https://www.sigmetrics.org/sigmetrics2027/
+    title: SIGMETRICS 2027 home page, Important Dates (Fall)
+  website: https://www.sigmetrics.org/
+  acceptance: 17.1% ([SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/))
+
+- name: SIGMETRICS 2028 (summer)
+  previous:
+    text: SIGMETRICS 2027 summer was abstract Jul 3, paper Jul 10, 2026
+    date: 2026-07-10
+    url: https://www.sigmetrics.org/sigmetrics2027/
+    title: SIGMETRICS 2027 home page, Important Dates (Summer)
+  website: https://www.sigmetrics.org/
+  acceptance: 17.1% ([SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/))
+
+- name: SPAA 2027 (cycle 2)
+  deadlines:
+    - {label: Abstract, date: 2027-01-22}
+    - {label: Paper, date: 2027-01-29}
+  source:
+    url: https://spaa.acm.org/spaa-2027-call-for-papers/
+    title: CFP, Important Dates (Cycle 2)
+  when:
+    text: June 5-11, 2027
+    url: https://spaa.acm.org/spaa-2027-call-for-papers/
+    title: CFP, opening paragraph
+  where: Atlanta, Georgia, USA
+  website: https://spaa.acm.org/
+  acceptance: N/A
+
+- name: SPAA 2028 (cycle 1)
+  previous:
+    text: SPAA 2027 cycle 1 was abstract Sep 18, paper Sep 25, 2026
+    date: 2026-09-25
+    url: https://spaa.acm.org/spaa-2027-call-for-papers/
+    title: SPAA 2027 CFP, Important Dates (Cycle 1)
+  website: https://spaa.acm.org/
+  acceptance: N/A
+

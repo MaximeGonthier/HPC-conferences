@@ -1,0 +1,37 @@
+name: Update conference table
+
+on:
+  schedule:
+    # Daily, just after midnight Anywhere on Earth (12:00 UTC), when deadlines pass.
+    - cron: "15 12 * * *"
+  push:
+    branches: [main]
+    paths: [conferences.yaml, scripts/generate.py]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-table
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.3
+      - run: python scripts/generate.py
+      - name: Commit the table if it changed
+        run: |
+          if git diff --quiet README.md; then
+            echo "Table unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update conference table" README.md
+          git push
