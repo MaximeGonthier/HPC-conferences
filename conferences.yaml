@@ -8,6 +8,9 @@
 #   deadlines   Announced deadlines of this edition; the last one is the main paper deadline.
 #                 - {label: Abstract, date: 2026-11-09}
 #                 - {label: Paper, date: 2026-11-16, time: "12:00 PM PDT"}  # time optional (default AoE)
+#               When a deadline is extended, set date to the new date and extended_from to the
+#               original one; the table then shows "(extended)":
+#                 - {label: Paper, date: 2026-11-23, extended_from: 2026-11-16}
 #   source      Page the deadlines were read from: url, title (shown on hover).
 #   previous    Only when deadlines are not announced: the previous edition's deadline.
 #               text (shown), date (main deadline, used for sorting), url, title.
@@ -18,6 +21,9 @@
 #   website     Series-wide site, used when there is no homepage and once this edition's
 #               deadlines have passed.
 #   acceptance  Acceptance rate cell (Markdown). Defaults to N/A.
+#   checker_notes  Optional hints for the automatic checker (scripts/checker.py), e.g.
+#               "The site blocks bots; look for the call on the ACM page instead".
+#               Not shown in the table.
 #
 # Once the last deadline passes, the table shows the next edition as "Not yet
 # announced", with this edition's deadlines as the previous ones. When the next

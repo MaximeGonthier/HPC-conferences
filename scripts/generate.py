@@ -91,15 +91,16 @@ def lower_label(label):
 
 
 def passed_deadlines_text(name, deadlines):
-    """e.g. 'HPDC 2026 was abstract Jan 29, paper Feb 5, 2026'."""
+    """e.g. 'HPDC 2026 was abstract Jan 29, paper Feb 5, 2026', plus ' (extended)'."""
+    extended = " (extended)" if any(d.get("extended_from") for d in deadlines) else ""
     if len(deadlines) == 1:
-        return f"{name} was {fmt_date(deadlines[0]['date'])}"
+        return f"{name} was {fmt_date(deadlines[0]['date'])}{extended}"
     years = {d["date"].year for d in deadlines}
     if len(years) == 1:
         parts = [f"{lower_label(d['label'])} {fmt_date(d['date'], False)}" for d in deadlines]
-        return f"{name} was {', '.join(parts)}, {years.pop()}"
+        return f"{name} was {', '.join(parts)}, {years.pop()}{extended}"
     parts = [f"{lower_label(d['label'])} {fmt_date(d['date'])}" for d in deadlines]
-    return f"{name} was {', '.join(parts)}"
+    return f"{name} was {', '.join(parts)}{extended}"
 
 
 def check(c):
@@ -112,6 +113,8 @@ def check(c):
             raise DataError(f"{name}: deadline date must be written YYYY-MM-DD, got {d.get('date')!r}")
         if not d.get("label"):
             raise DataError(f"{name}: every deadline needs a label")
+        if "extended_from" in d and not isinstance(d["extended_from"], dt.date):
+            raise DataError(f"{name}: extended_from must be written YYYY-MM-DD, got {d['extended_from']!r}")
     if deadlines and not (c.get("source") or {}).get("url"):
         raise DataError(f"{name}: announced deadlines need a source url")
     if not deadlines:
@@ -156,6 +159,8 @@ def row(c, today, warnings):
                 line = f"{d['label']}: {fmt_date(d['date'])}"
                 if d.get("time"):
                     line += f", {d['time']}"
+                if d.get("extended_from"):
+                    line += " (extended)"
                 lines.append(line)
             cell = badge(kind) + "<br>" + link("<br>".join(lines), src["url"], src.get("title"))
             cells = [name, cell, when, where, homepage_cell(c, False), acceptance]

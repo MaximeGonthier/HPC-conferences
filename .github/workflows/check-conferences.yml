@@ -1,0 +1,133 @@
+name: Check conferences with Claude
+
+# Asks Claude whether the conferences due for a check today have news (deadline
+# extensions, new calls for papers, dates, venues) and proposes the changes in a
+# pull request. See scripts/checker.py for what is checked when.
+#
+# Claude runs in the `check` job with a read-only token, no repository
+# credentials on disk and only web tools: it cannot run commands or edit files.
+# The `publish` job, which can push and open pull requests, never runs Claude.
+
+on:
+  schedule:
+    # Daily at 13:00 UTC: past midnight Anywhere on Earth, so the AoE date is the
+    # UTC date, and after the table update at 12:15.
+    - cron: "0 13 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only these conferences (start of their names, comma-separated, e.g. ICS, HPDC). Empty: today's scheduled checks"
+        required: false
+        default: ""
+      all:
+        description: "Check every conference"
+        type: boolean
+        default: false
+      dry_run:
+        description: "Dry run: write the report in the run summary, open no pull request or issue"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: check-conferences
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      base: ${{ steps.base.outputs.ref }}
+      changed: ${{ steps.run.outputs.changed }}
+      needs_human: ${{ steps.run.outputs.needs_human }}
+    steps:
+      # The scripts always come from the default branch.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The conference file comes from the open checker pull request, if any, so
+      # that a run builds on the changes still waiting for review.
+      - name: Find the open checker pull request
+        id: base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          head=$(gh pr list --head conference-checker --state open --json headRefOid --jq '.[0].headRefOid // ""')
+          echo "ref=${head:-$GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.base.outputs.ref }}
+          path: base
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.3
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash -s stable
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Ask Claude
+        id: run
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ONLY: ${{ inputs.only }}
+          ALL: ${{ inputs.all }}
+        run: |
+          args=()
+          if [ "$ALL" = "true" ]; then args+=(--all); fi
+          IFS=',' read -ra names <<< "$ONLY"
+          for name in "${names[@]}"; do
+            name="$(echo "$name" | sed 's/^ *//; s/ *$//')"
+            if [ -n "$name" ]; then args+=(--only "$name"); fi
+          done
+          python scripts/checker.py run --data base/conferences.yaml --out "$RUNNER_TEMP/checker" "${args[@]}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checker
+          path: ${{ runner.temp }}/checker
+          retention-days: 30
+      # After the upload, so that the publish job still gets the checks that worked.
+      - name: Fail the run if a check failed
+        if: steps.run.outputs.failed != '0'
+        run: |
+          echo "::error::${{ steps.run.outputs.failed }} check(s) failed; see the run summary"
+          exit 1
+
+  publish:
+    needs: check
+    if: ${{ !cancelled() && !inputs.dry_run && (needs.check.outputs.changed == 'true' || needs.check.outputs.needs_human == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The commit goes on top of what the check job started from.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.check.outputs.base }}
+          path: base
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.3
+      - uses: actions/download-artifact@v8
+        with:
+          name: checker
+          path: ${{ runner.temp }}/checker
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: python scripts/checker.py publish "$RUNNER_TEMP/checker" --repo base

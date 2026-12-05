@@ -1,7 +1,7 @@
 # HPC-conferences
 
 A list of High Performance Computing conferences (HPC) or conferences with HPC related work published there, with deadlines and acceptance rates.
-Updated every day through github actions.
+Updated every day through github actions. A [checker](scripts/checker.py) asks Claude to look at the conference websites for deadline extensions, new calls for papers, dates and venues; it proposes the changes, with the quotes they come from, in pull requests that the maintainer reviews.
 
 Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections and additions are welcome via issues or pull requests; the table is generated from [`conferences.yaml`](conferences.yaml), so edit that file rather than the table. To cite this list, use the "Cite this repository" button on GitHub.
 
