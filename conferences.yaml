@@ -32,8 +32,8 @@
 
 - name: CCGrid 2027
   deadlines:
-    - {label: Abstract, date: 2026-11-24}
-    - {label: Paper, date: 2026-12-01}
+    - {label: Abstract, date: 2026-12-01, extended_from: 2026-11-24}
+    - {label: Paper, date: 2026-12-08, extended_from: 2026-12-01}
   source:
     url: https://hpcclab.org/ccgrid27/
     title: Home page, Important Dates
@@ -224,7 +224,7 @@
     url: https://klab-ai3.github.io/ics2027/calls-cfp.html
     title: Call for Papers, Important Dates
   when:
-    text: June 5-11, 2027 (ACM FCRC week)
+    text: June 5-8, 2027
     url: https://klab-ai3.github.io/ics2027/calls-cfp.html
     title: Call for Papers, conference dates and location
   where: Atlanta, Georgia, USA (part of ACM FCRC 2027)
