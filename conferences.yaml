@@ -273,21 +273,6 @@
   website: https://neurips.cc/
   acceptance: 25.7% ([NeurIPS 2026](https://csconfstats.xoveexu.com/conferences/neurips/2026/))
 
-- name: PEARC27
-  previous:
-    text: PEARC26 was January 2026
-    date: 2026-01-31
-    url: https://pearc.acm.org/pearc26/submission-guidelines/
-    title: PEARC26 Submission Guidelines
-  when:
-    text: July 11-15, 2027
-    url: https://pearc.acm.org/pearc27/
-    title: Home page
-  where: Raleigh, NC, USA
-  homepage: https://pearc.acm.org/pearc27/
-  website: https://pearc.acm.org/
-  acceptance: N/A
-
 - name: PPoPP 2028
   previous:
     text: PPoPP 2027 was Aug 3, 2026 (paper)

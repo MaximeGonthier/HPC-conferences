@@ -12,9 +12,9 @@ name: Check conferences with Claude
 
 on:
   schedule:
-    # Daily at 13:00 UTC: past midnight Anywhere on Earth, so the AoE date is the
-    # UTC date, and after the table update at 12:15.
-    - cron: "0 13 * * *"
+    # Daily at 8:00 UTC (GitHub may start it later). The AoE date is then still the
+    # day before; see run_dates in scripts/checker.py.
+    - cron: "0 8 * * *"
   workflow_dispatch:
     inputs:
       only:

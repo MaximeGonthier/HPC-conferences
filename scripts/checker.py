@@ -8,9 +8,9 @@ conferences.yaml and a Markdown report to an output directory. It never edits
 the repository's conferences.yaml unless --apply is given. The GitHub workflow
 .github/workflows/check-conferences.yml turns the output into a pull request.
 
-What gets checked when (dates are Anywhere on Earth):
+What gets checked when (deadlines are Anywhere on Earth, Mondays are UTC):
 - last deadline within WATCH_DAYS ahead or behind: every day (extensions);
-- call open, last deadline further out: Mondays;
+- call open, last deadline further out: every day;
 - next edition not announced, expected within SOON_DAYS or overdue: Mondays;
 - next edition expected later: one Monday in four (the series take turns).
 
@@ -183,6 +183,18 @@ def aoe_today():
     return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=12)).date()
 
 
+def run_dates(args):
+    """(today, day): the AoE date, to compare with deadlines, and the UTC date of the run.
+
+    The daily run starts before noon UTC, when the AoE date is still the day before,
+    and GitHub may start it hours late, after the AoE date has changed. So the Monday
+    checks and the date of the check go by the UTC date.
+    """
+    if args.date:
+        return args.date, args.date
+    return aoe_today(), dt.datetime.now(dt.timezone.utc).date()
+
+
 def series(name):
     """'SIGMETRICS 2027 (winter)' -> 'SIGMETRICS', 'SC27' -> 'SC'."""
     m = re.match(r"[A-Za-z][A-Za-z-]*?(?=\d|\s|$)", name)
@@ -208,23 +220,23 @@ def situation(c, today):
     return "next", generate.one_year_later(c["previous"]["date"])
 
 
-def schedule(c, today, week_of):
+def schedule(c, today, day, week_of):
     """Why the entry is due today, or None. week_of maps a series to its week (0-3)."""
     kind, date = situation(c, today)
-    monday = today.weekday() == 0
+    monday = day.weekday() == 0
     if kind == "deadline":
         return "daily: last deadline within a week"
     if kind == "open":
-        return "weekly: call open" if monday else None
+        return "daily: call open"
     if (date - today).days <= SOON_DAYS:
         return "weekly: next edition expected soon or overdue" if monday else None
-    week = today.isocalendar()[1]
+    week = day.isocalendar()[1]
     if monday and week % 4 == week_of[series(c["name"])]:
         return "monthly: next edition expected later"
     return None
 
 
-def pick(blocks, today, everything=False, only=None):
+def pick(blocks, today, day, everything=False, only=None):
     # Monthly checks: the series take turns, in alphabetical order, over four weeks.
     names = sorted({series(c["name"]) for c, _, _ in blocks}, key=str.casefold)
     week_of = {name: i % 4 for i, name in enumerate(names)}
@@ -236,7 +248,7 @@ def pick(blocks, today, everything=False, only=None):
         elif everything:
             jobs.append((i, "full check"))
         else:
-            why = schedule(c, today, week_of)
+            why = schedule(c, today, day, week_of)
             if why:
                 jobs.append((i, why))
     return jobs
@@ -528,13 +540,13 @@ def quote_md(s):
 CHECK_MARK = {"found": "✅ quote found on the page", "not found": "⚠️ quote NOT found on the page"}
 
 
-def report(results, today, scope):
+def report(results, day, scope):
     updates = [r for r in results if r["outcome"] == "update"]
     needs = [r for r in results if r["outcome"] == "needs_human"]
     rejected = [r for r in results if r["outcome"] == "rejected"]
     failed = [r for r in results if r["outcome"] == "failed"]
     unchanged = [r for r in results if r["outcome"] == "no_change"]
-    out = [f"### Conference check, {today.isoformat()} ({scope})", ""]
+    out = [f"### Conference check, {day.isoformat()} ({scope})", ""]
     if updates:
         out += ["#### Proposed changes", ""]
     for r in updates:
@@ -582,9 +594,9 @@ def report(results, today, scope):
 
 def cmd_pick(args):
     _, blocks = load(args.data)
-    today = args.date or aoe_today()
-    jobs = pick(blocks, today, args.all, args.only)
-    print(f"Due for a check on {today} ({today:%A}, AoE):")
+    today, day = run_dates(args)
+    jobs = pick(blocks, today, day, args.all, args.only)
+    print(f"Due for a check on {day} ({day:%A}; AoE date {today}):")
     for i, why in jobs:
         c = blocks[i][0]
         kind, date = situation(c, today)
@@ -595,13 +607,13 @@ def cmd_pick(args):
 
 def cmd_run(args):
     header, blocks = load(args.data)
-    today = args.date or aoe_today()
-    jobs = pick(blocks, today, args.all, args.only)
+    today, day = run_dates(args)
+    jobs = pick(blocks, today, day, args.all, args.only)
     scope = ("all conferences" if args.all else "selected: " + ", ".join(args.only) if args.only
              else "scheduled checks")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    print(f"{today} (AoE): {len(jobs)} conference(s) to check with {MODEL}", flush=True)
+    print(f"{day} (AoE date {today}): {len(jobs)} conference(s) to check with {MODEL}", flush=True)
 
     def check(job):
         i, why = job
@@ -636,12 +648,12 @@ def cmd_run(args):
     except generate.DataError as e:  # should not happen: each entry was checked
         sys.exit(f"the updated file does not render: {e}")
     (out / "conferences.yaml").write_text(text, encoding="utf-8")
-    md = report(results, today, scope)
+    md = report(results, day, scope)
     (out / "report.md").write_text(md, encoding="utf-8")
     updates = [r for r in results if r["outcome"] == "update"]
     names = [r["new"]["name"] for r in updates]
     meta = {
-        "date": today.isoformat(),
+        "date": day.isoformat(),
         "changed": bool(updates),
         "needs_human": any(r["outcome"] == "needs_human" for r in results),
         "commit_title": "Checker: " + ", ".join(names) if names else "",
@@ -743,7 +755,7 @@ def main():
     for name in ("pick", "run"):
         p = sub.add_parser(name)
         p.add_argument("--date", type=dt.date.fromisoformat,
-                       help="pretend today is this date (YYYY-MM-DD, AoE)")
+                       help="pretend today is this date (YYYY-MM-DD), both AoE and UTC")
         p.add_argument("--all", action="store_true", help="check every conference")
         p.add_argument("--data", type=Path, default=DATA, help="the conference file (default: %(default)s)")
         p.add_argument("--only", metavar="NAME", action="append",
