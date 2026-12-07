@@ -107,11 +107,11 @@
   acceptance: 19.1% ([EuroSys 2026](https://csconfstats.xoveexu.com/conferences/eurosys/2026/))
 
 - name: FAST 2028 (fall)
-  previous:
-    text: FAST 2027 fall was Sep 15, 2026 (paper)
-    date: 2026-09-15
-    url: https://www.usenix.org/conference/fast27/call-for-papers
-    title: FAST '27 Call for Papers, Fall Deadline
+  deadlines:
+    - {label: Paper, date: 2027-09-07}
+  source:
+    url: https://www.usenix.org/conference/fast28/call-for-papers
+    title: FAST '28 Call for Papers, Fall Deadline
   when:
     text: February 28-March 1, 2028
     url: https://www.usenix.org/conference/fast28
@@ -121,11 +121,11 @@
   acceptance: 17.4% ([FAST 2026](https://csconfstats.xoveexu.com/conferences/fast/2026/))
 
 - name: FAST 2028 (spring)
-  previous:
-    text: FAST 2027 spring was Mar 17, 2026
-    date: 2026-03-17
-    url: https://www.usenix.org/conference/fast27/call-for-papers
-    title: FAST '27 Call for Papers, Spring Deadline
+  deadlines:
+    - {label: Paper, date: 2027-03-16}
+  source:
+    url: https://www.usenix.org/conference/fast28/call-for-papers
+    title: FAST '28 Call for Papers, Spring Deadline
   when:
     text: February 28-March 1, 2028
     url: https://www.usenix.org/conference/fast28
@@ -157,28 +157,27 @@
   acceptance: N/A
 
 - name: HPDC 2027
-  previous:
-    text: HPDC 2026 was abstract Jan 29, paper Feb 5, 2026
-    date: 2026-02-05
-    url: https://hpdc.sci.utah.edu/2026/calls-cfp.html
-    title: HPDC 2026 Call for Papers, Important Dates
+  deadlines:
+    - {label: Abstract, date: 2027-01-11}
+    - {label: Paper, date: 2027-01-18}
+  source:
+    url: https://hpdc.sci.utah.edu/2027/calls-cfp.html
+    title: HPDC 2027 Call for Papers, Important Dates
   when:
-    text: June 5-11, 2027
-    url: https://dl.acm.org/conference/hpdc
-    title: ACM DL HPDC conference page, Upcoming Conferences
+    text: June 7-10, 2027
+    url: https://hpdc.sci.utah.edu/2027/calls-cfp.html
+    title: HPDC 2027 Call for Papers, page header
   where: Atlanta, GA, USA
+  homepage: https://hpdc.sci.utah.edu/2027/
   acceptance: 14.2% ([HPDC 2026](https://csconfstats.xoveexu.com/conferences/hpdc/2026/))
 
 - name: ICDCS 2027
-  previous:
-    text: ICDCS 2026 was Jan 21, 2026 (abstract and paper)
-    date: 2026-01-21
-    url: https://icdcs2026.icdcs.org/
-    title: ICDCS 2026 home page, Important Dates
-  pending:
-    text: TBD
-    url: https://icdcs2027.icdcs.org/
-    title: Home page, Important Dates
+  deadlines:
+    - {label: Abstract, date: 2027-01-06}
+    - {label: Paper, date: 2027-01-13}
+  source:
+    url: https://icdcs2027.icdcs.org/calls/call-for-research-papers/
+    title: Call for Research Papers, Important dates (AoE)
   when:
     text: July 5-8, 2027
     url: https://icdcs2027.icdcs.org/
@@ -323,7 +322,7 @@
     url: https://www.sigmetrics.org/sigmetrics2027/
     title: Home page, Important Dates (Winter)
   when:
-    text: June 7-11, 2027
+    text: June 7-10, 2027
     url: https://www.sigmetrics.org/sigmetrics2027/
     title: Home page, Welcome to ACM SIGMETRICS 2027
   where: Atlanta, Georgia, USA
@@ -346,6 +345,7 @@
     date: 2026-07-10
     url: https://www.sigmetrics.org/sigmetrics2027/
     title: SIGMETRICS 2027 home page, Important Dates (Summer)
+  where: London, UK
   website: https://www.sigmetrics.org/
   acceptance: 17.1% ([SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/))
 
