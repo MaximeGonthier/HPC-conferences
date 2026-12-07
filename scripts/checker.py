@@ -361,7 +361,10 @@ def ask_claude(prompt):
 # ---------------------------------------------------------------- checking answers
 
 def parse_date(s):
-    return dt.date.fromisoformat(s)
+    try:
+        return dt.date.fromisoformat(s)
+    except ValueError:  # e.g. 2027-02-30
+        raise Rejected(f"{s} is not a valid date")
 
 
 def previous_from(c):
@@ -614,7 +617,10 @@ def cmd_run(args):
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
         for r in pool.map(check, jobs):
             if "answer" in r:
-                r.update(review(r["old"], r["answer"], today, cache))
+                try:
+                    r.update(review(r["old"], r["answer"], today, cache))
+                except Exception as e:  # one odd answer must not lose the other results
+                    r.update(outcome="failed", error=f"could not process the answer: {e!r}")
             results.append(r)
             print(f"- {r['old']['name']}: {r['outcome']} "
                   f"{r.get('reason') or r.get('error') or (r.get('answer') or {}).get('summary', '')}",
@@ -652,6 +658,8 @@ def cmd_run(args):
             f.write(f"changed={str(meta['changed']).lower()}\n")
             f.write(f"needs_human={str(meta['needs_human']).lower()}\n")
             f.write(f"failed={sum(r['outcome'] == 'failed' for r in results)}\n")
+            f.write(f"checked={len(results)}\n")
+            f.write(f"date={meta['date']}\n")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
             f.write(md)

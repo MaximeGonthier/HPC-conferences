@@ -7,6 +7,8 @@ name: Check conferences with Claude
 # Claude runs in the `check` job with a read-only token, no repository
 # credentials on disk and only web tools: it cannot run commands or edit files.
 # The `publish` job, which can push and open pull requests, never runs Claude.
+# Neither does the `record` job, which commits the date of the check to README.md
+# on main; changes to the conferences themselves only go through pull requests.
 
 on:
   schedule:
@@ -44,6 +46,8 @@ jobs:
       base: ${{ steps.base.outputs.ref }}
       changed: ${{ steps.run.outputs.changed }}
       needs_human: ${{ steps.run.outputs.needs_human }}
+      checked: ${{ steps.run.outputs.checked }}
+      date: ${{ steps.run.outputs.date }}
     steps:
       # The scripts always come from the default branch.
       - uses: actions/checkout@v7
@@ -131,3 +135,38 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: python scripts/checker.py publish "$RUNNER_TEMP/checker" --repo base
+
+  # Updates "Deadlines last checked ..." in README.md. Skipped for dry runs, when
+  # nothing was due, and when a check failed.
+  record:
+    needs: check
+    if: ${{ !inputs.dry_run && needs.check.outputs.checked != '0' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    # Shared with update-table.yml, which also commits README.md to main.
+    concurrency:
+      group: update-table
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Update the date in README.md
+        env:
+          CHECKED: ${{ needs.check.outputs.date }}
+        run: |
+          line='^Deadlines last checked [0-9]{4}-[0-9]{2}-[0-9]{2}'
+          if ! grep -qE "$line" README.md; then
+            echo "::error::README.md has no 'Deadlines last checked YYYY-MM-DD' line"
+            exit 1
+          fi
+          sed -i -E "s/$line/Deadlines last checked $CHECKED/" README.md
+          if git diff --quiet README.md; then
+            echo "Date unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Deadlines checked on $CHECKED" README.md
+          git push
