@@ -1,18 +1,17 @@
 # HPC-conferences
 
-A list of High Performance Computing conferences (HPC) or conferences with HPC related work published there, with deadlines and acceptance rates.
+A list of High Performance Computing (HPC) conferences or conferences with HPC related work published there, with deadlines and acceptance rates.
 Also available as a [website](https://maximegonthier.github.io/HPC-conferences/), with the days left for each deadline and a [timeline](https://maximegonthier.github.io/HPC-conferences/#timeline) of the year.
 
-Updated every day through github actions. A [checker](scripts/checker.py) asks Claude to look at the conference websites for deadline extensions, new calls for papers, dates and venues; it proposes the changes, with the quotes they come from, in pull requests that the maintainer reviews.
-
-Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections and additions are welcome via issues or pull requests; the table is generated from [`conferences.yaml`](conferences.yaml), so edit that file rather than the table.
+Updated every day through github actions.
+Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections and additions are welcome via issues or pull requests.
 
 **If you use this list, please cite it**: see [Citation](#citation).
 
 > [!WARNING]
 > This list may contain errors. Always check the official call for papers. The maintainer is not responsible for missed deadlines.
 
-Deadlines last checked 2026-12-07 (every day for open calls and those closed in the last week, weekly or monthly for the others).
+Deadlines last checked 2026-12-07.
 Deadlines are Anywhere on Earth (AoE) unless noted.
 
 Each deadline, conference location and date links to the page it was read from.
@@ -20,9 +19,8 @@ Each deadline, conference location and date links to the page it was read from.
 
 Conferences are sorted by their next main paper deadline, earliest first. The list only shows upcoming calls: once a conference's deadline passes, it is replaced by its next edition. When that edition's deadlines are not announced yet, the Deadline column gives the previous edition's deadline for reference, and the conference is sorted as if its next deadline falls on the same date one year later.
 
-- <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture>: the call for papers is out
-- <picture><img alt="Closing soon" src="https://img.shields.io/badge/Closing_soon-orange"></picture>: the call for papers is out and the paper deadline is within two weeks
-- <picture><img alt="Not yet announced" src="https://img.shields.io/badge/Not_yet_announced-lightgrey"></picture>: deadline not yet announced
+- <picture><img alt="Open" src="https://img.shields.io/badge/Open-brightgreen"></picture>: call for papers out
+- <picture><img alt="Closing soon" src="https://img.shields.io/badge/Closing_soon-orange"></picture>: call for papers out and the paper deadline is within two weeks
 
 <!-- conferences:start -->
 <!-- Generated from conferences.yaml by scripts/generate.py; edit that file, not this table. -->
@@ -74,3 +72,7 @@ If you use this list or its data, please cite it, with the "Cite this repository
   url    = {https://github.com/MaximeGonthier/HPC-conferences}
 }
 ```
+
+## License
+
+[CC BY 4.0](LICENSE)

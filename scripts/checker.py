@@ -703,7 +703,8 @@ def cmd_publish(args):
     repo_url = f"{os.environ['GITHUB_SERVER_URL']}/{os.environ['GITHUB_REPOSITORY']}"
     body = out / "body.md"
     prs = json.loads(sh("gh", "pr", "list", "--head", BRANCH, "--state", "open",
-                        "--json", "number,headRefOid", capture=True))
+                        "--json", "number,headRefOid,isCrossRepository", capture=True))
+    prs = [pr for pr in prs if not pr["isCrossRepository"]]  # not from forks
     if meta["changed"]:
         repo = args.repo
         shutil.copyfile(out / "conferences.yaml", repo / "conferences.yaml")

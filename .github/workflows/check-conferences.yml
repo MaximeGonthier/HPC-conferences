@@ -61,7 +61,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
-          head=$(gh pr list --head conference-checker --state open --json headRefOid --jq '.[0].headRefOid // ""')
+          # Not from forks: anyone can name a branch conference-checker.
+          head=$(gh pr list --head conference-checker --state open --json headRefOid,isCrossRepository \
+            --jq 'map(select(.isCrossRepository | not))[0].headRefOid // ""')
           echo "ref=${head:-$GITHUB_SHA}" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
