@@ -1,9 +1,13 @@
 # HPC-conferences
 
 A list of High Performance Computing conferences (HPC) or conferences with HPC related work published there, with deadlines and acceptance rates.
+Also available as a [website](https://maximegonthier.github.io/HPC-conferences/), with the days left for each deadline and a [timeline](https://maximegonthier.github.io/HPC-conferences/#timeline) of the year.
+
 Updated every day through github actions. A [checker](scripts/checker.py) asks Claude to look at the conference websites for deadline extensions, new calls for papers, dates and venues; it proposes the changes, with the quotes they come from, in pull requests that the maintainer reviews.
 
-Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections and additions are welcome via issues or pull requests; the table is generated from [`conferences.yaml`](conferences.yaml), so edit that file rather than the table. To cite this list, use the "Cite this repository" button on GitHub.
+Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections and additions are welcome via issues or pull requests; the table is generated from [`conferences.yaml`](conferences.yaml), so edit that file rather than the table.
+
+**If you use this list, please cite it**: see [Citation](#citation).
 
 > [!WARNING]
 > This list may contain errors. Always check the official call for papers. The maintainer is not responsible for missed deadlines.
@@ -57,3 +61,16 @@ Conferences are sorted by their next main paper deadline, earliest first. The li
 <!-- conferences:end -->
 
 Format inspired by [khairulislam/ML-conferences](https://github.com/khairulislam/ML-conferences).
+
+## Citation
+
+If you use this list or its data, please cite it, with the "Cite this repository" button on GitHub or this BibTeX entry:
+
+```bibtex
+@misc{gonthier_hpc_conferences,
+  author = {Gonthier, Maxime},
+  title  = {{HPC-conferences: a list of HPC and distributed computing conferences with deadlines and acceptance rates}},
+  year   = {2026},
+  url    = {https://github.com/MaximeGonthier/HPC-conferences}
+}
+```

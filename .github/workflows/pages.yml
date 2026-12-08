@@ -1,0 +1,59 @@
+name: Publish website
+
+# Builds the website from conferences.yaml and publishes it on GitHub Pages: after
+# every push to main, and after each run of the two workflows that update the list.
+# Those push with GITHUB_TOKEN, which does not trigger `push` workflows, hence
+# workflow_run. The daily table update also refreshes the website every day.
+#
+# While the repository is private, the website is built but not published. Once it is
+# public, set Settings > Pages > Source to "GitHub Actions" and run this workflow.
+
+on:
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: [Update conference table, Check conferences with Claude]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+
+jobs:
+  build:
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      # main as it is now, with the commits of the workflow that just ran.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml==6.0.3
+      - run: python scripts/generate_site.py
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

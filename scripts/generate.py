@@ -124,80 +124,101 @@ def check(c):
     next_edition_name(name)
 
 
-def homepage_cell(c, rolled_over):
+def homepage(c, rolled_over):
+    """Return the homepage as {text, url}, or None if there is none."""
     hp, website = c.get("homepage"), c.get("website")
     if rolled_over:
         # The next edition has no page yet: use the series website, or the
         # passed edition's page labelled with its name.
         if website:
-            return link("Website", website)
+            return {"text": "Website", "url": website}
         if hp:
-            return link(c["name"], hp if isinstance(hp, str) else hp["url"])
-        return NOT_ANNOUNCED
+            return {"text": c["name"], "url": hp if isinstance(hp, str) else hp["url"]}
+        return None
     if isinstance(hp, dict):
-        return link(hp["text"], hp["url"])
+        return hp
     if hp or website:
-        return link("Website", hp or website)
-    return NOT_ANNOUNCED
+        return {"text": "Website", "url": hp or website}
+    return None
 
 
-def row(c, today, warnings):
-    """Return (sort date, table row) for one entry."""
+def resolve(c, today):
+    """What to show for one entry on a given day; used for the table and the website.
+
+    kind is "open", "soon" or "tba", and date is the main deadline or, for "tba",
+    the previous edition's one year later. "tba" entries have previous and maybe
+    pending; the others have deadlines and source.
+    """
+    e = {"name": c["name"], "when": c.get("when"), "where": c.get("where"),
+         "acceptance": c.get("acceptance") or "N/A"}
     deadlines = c.get("deadlines") or []
-    when = linked(c["when"]) if c.get("when") else NOT_ANNOUNCED
-    where = c.get("where") or NOT_ANNOUNCED
-    acceptance = c.get("acceptance") or "N/A"
-    name = c["name"]
+    if not deadlines:
+        return e | {"kind": "tba", "date": one_year_later(c["previous"]["date"]),
+                    "previous": c["previous"], "pending": c.get("pending"),
+                    "homepage": homepage(c, False)}
+    last = max(d["date"] for d in deadlines)
+    src = c["source"]
+    if today <= last:
+        kind = "soon" if (last - today).days <= CLOSING_SOON_DAYS else "open"
+        return e | {"kind": kind, "date": last, "deadlines": deadlines, "source": src,
+                    "homepage": homepage(c, False)}
+    # Deadline passed: show the next edition until someone fills it in.
+    title = src.get("title")
+    if title and not title.startswith(c["name"]):
+        title = f"{c['name']} {title}"
+    previous = {"text": passed_deadlines_text(c["name"], deadlines), "url": src["url"], "title": title}
+    return e | {"kind": "tba", "date": one_year_later(last), "previous": previous, "pending": None,
+                "homepage": homepage(c, True),
+                "name": next_edition_name(c["name"]), "when": None, "where": None}
 
-    if deadlines:
-        last = max(d["date"] for d in deadlines)
-        src = c["source"]
-        if today <= last:
-            kind = "soon" if (last - today).days <= CLOSING_SOON_DAYS else "open"
-            lines = []
-            for d in deadlines:
-                line = f"{d['label']}: {fmt_date(d['date'])}"
-                if d.get("time"):
-                    line += f", {d['time']}"
-                if d.get("extended_from"):
-                    line += " (extended)"
-                lines.append(line)
-            cell = badge(kind) + "<br>" + link("<br>".join(lines), src["url"], src.get("title"))
-            cells = [name, cell, when, where, homepage_cell(c, False), acceptance]
-            return last, "| " + " | ".join(cells) + " |"
-        # Deadline passed: show the next edition until someone fills it in.
-        title = src.get("title")
-        if title and not title.startswith(name):
-            title = f"{name} {title}"
-        previous = {"text": passed_deadlines_text(name, deadlines), "url": src["url"], "title": title}
-        sort_date = one_year_later(last)
-        pending = NOT_ANNOUNCED
-        name, when, where = next_edition_name(name), NOT_ANNOUNCED, NOT_ANNOUNCED
-        homepage = homepage_cell(c, True)
+
+def row(e):
+    """Render a resolved entry as a table row."""
+    if e["kind"] == "tba":
+        pending = linked(e["pending"]) if e["pending"] else NOT_ANNOUNCED
+        deadline = pending + "<br>" + linked(e["previous"])
     else:
-        previous = c["previous"]
-        sort_date = one_year_later(previous["date"])
-        pending = linked(c["pending"]) if c.get("pending") else NOT_ANNOUNCED
-        homepage = homepage_cell(c, False)
+        lines = []
+        for d in e["deadlines"]:
+            line = f"{d['label']}: {fmt_date(d['date'])}"
+            if d.get("time"):
+                line += f", {d['time']}"
+            if d.get("extended_from"):
+                line += " (extended)"
+            lines.append(line)
+        deadline = link("<br>".join(lines), e["source"]["url"], e["source"].get("title"))
+    cells = [
+        e["name"],
+        badge(e["kind"]) + "<br>" + deadline,
+        linked(e["when"]) if e["when"] else NOT_ANNOUNCED,
+        e["where"] or NOT_ANNOUNCED,
+        linked(e["homepage"]) if e["homepage"] else NOT_ANNOUNCED,
+        e["acceptance"],
+    ]
+    return "| " + " | ".join(cells) + " |"
 
-    if sort_date < today:
-        warnings.append(
-            f"{name}: expected around {fmt_date(sort_date)} but still not announced; "
-            "check for a new call for papers"
-        )
-    cell = badge("tba") + "<br>" + pending + "<br>" + linked(previous)
-    cells = [name, cell, when, where, homepage, acceptance]
-    return sort_date, "| " + " | ".join(cells) + " |"
+
+def resolve_all(conferences, today):
+    """Check and resolve every entry, sorted by date."""
+    for c in conferences:
+        check(c)
+    # Stable sort: ties keep file order.
+    return sorted((resolve(c, today) for c in conferences), key=lambda e: e["date"])
 
 
 def render(conferences, today):
-    warnings = []
-    rows = []
-    for c in conferences:
-        check(c)
-        rows.append(row(c, today, warnings))
-    rows.sort(key=lambda r: r[0])  # stable: ties keep file order
-    return "\n".join(HEADER + [r for _, r in rows]), warnings
+    entries = resolve_all(conferences, today)
+    warnings = [
+        f"{e['name']}: expected around {fmt_date(e['date'])} but still not announced; "
+        "check for a new call for papers"
+        for e in entries if e["date"] < today
+    ]
+    return "\n".join(HEADER + [row(e) for e in entries]), warnings
+
+
+def today_aoe():
+    # Anywhere on Earth is UTC-12.
+    return (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=12)).date()
 
 
 def main():
@@ -205,8 +226,7 @@ def main():
     parser.add_argument("--date", type=dt.date.fromisoformat,
                         help="pretend today is this date (YYYY-MM-DD), to preview")
     args = parser.parse_args()
-    # Anywhere on Earth is UTC-12.
-    today = args.date or (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=12)).date()
+    today = args.date or today_aoe()
 
     conferences = yaml.safe_load(DATA.read_text(encoding="utf-8"))
     try:
