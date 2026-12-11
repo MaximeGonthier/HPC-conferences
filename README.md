@@ -11,7 +11,7 @@ Maintained by [Maxime Gonthier](https://maximegonthier.github.io/). Corrections 
 > [!WARNING]
 > This list may contain errors. Always check the official call for papers. The maintainer is not responsible for missed deadlines.
 
-Deadlines last checked 2026-12-09.
+Deadlines last checked 2026-12-11.
 Deadlines are Anywhere on Earth (AoE) unless noted.
 
 Each deadline, conference location and date links to the page it was read from.
