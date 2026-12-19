@@ -20,7 +20,8 @@
 #   homepage    This edition's page, shown as "Website" (or {text, url} for another label).
 #   website     Series-wide site, used when there is no homepage and once this edition's
 #               deadlines have passed.
-#   acceptance  Acceptance rate cell (Markdown). Defaults to N/A.
+#   acceptance  Acceptance rate cell (Markdown). Defaults to N/A. Link the edition to its source;
+#               leave it unlinked if the rate comes from a personal source: 19% (ICDCS 2025).
 #   checker_notes  Optional hints for the automatic checker (scripts/checker.py), e.g.
 #               "The site blocks bots; look for the call on the ACM page instead".
 #               Not shown in the table.
@@ -184,7 +185,7 @@
     title: Home page, Welcome to IEEE ICDCS 2027
   where: Melbourne, Australia
   homepage: https://icdcs2027.icdcs.org/
-  acceptance: N/A
+  acceptance: 19% (ICDCS 2025)
 
 - name: ICPE 2027
   deadlines:
@@ -237,7 +238,7 @@
     url: https://www.ipdps.org/ipdps2027/2027-call-for-papers.html
     title: IPDPS 2027 CFP, intro and WHAT/WHERE TO SUBMIT
   website: https://www.ipdps.org/
-  acceptance: 23.3% ([IPDPS 2026](https://csconfstats.xoveexu.com/conferences/ipdps/2026/))
+  acceptance: 17% (IPDPS 2027)
 
 - name: ISC 2027
   deadlines:

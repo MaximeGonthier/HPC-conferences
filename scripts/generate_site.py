@@ -61,12 +61,18 @@ def place(e):
 
 
 def rate(e):
-    """'17.1% ([FAST 2026](url))' or '[SC25](url): 21.7%' -> '17.1% accepted (FAST 2026)'."""
+    """'17.1% ([FAST 2026](url))' or '[SC25](url): 21.7%' -> '17.1% accepted (FAST 2026)'.
+
+    The edition may also be given without a link: '19% (ICDCS 2025)'.
+    """
     percent = re.search(r"[\d.]+%", e["acceptance"])
     if not percent:
         return ""
     edition = re.search(r"\[([^]]+)\]\(([^)]+)\)", e["acceptance"])
-    return f"{percent[0]} accepted" + (f" ({link(*edition.groups())})" if edition else "")
+    if edition:
+        return f"{percent[0]} accepted ({link(*edition.groups())})"
+    unlinked = re.search(r"\(([^()]+)\)", e["acceptance"])
+    return f"{percent[0]} accepted" + (f" ({escape(unlinked[1])})" if unlinked else "")
 
 
 # List
