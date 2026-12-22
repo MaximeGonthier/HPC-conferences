@@ -292,11 +292,18 @@
   acceptance: N/A
 
 - name: SC27
-  previous:
-    text: SC26 was abstract Apr 1, paper Apr 8, 2026
-    date: 2026-04-08
-    url: https://sc26.supercomputing.org/program/papers/
-    title: SC26 Papers page, Paper Submissions
+  deadlines:
+    - {label: Abstract, date: 2027-03-25}
+    - {label: Paper, date: 2027-04-01}
+  source:
+    url: https://sc27.supercomputing.org/program/papers/
+    title: SC27 Papers page, Paper Submissions
+  when:
+    text: November 14-19, 2027
+    url: https://sc27.supercomputing.org/
+    title: SC27 homepage, header
+  where: Denver, Colorado, USA
+  homepage: https://sc27.supercomputing.org/
   website: https://supercomputing.org/
   acceptance: "[SC25](https://csconfstats.xoveexu.com/conferences/sc/2025/): 21.7%"
 
