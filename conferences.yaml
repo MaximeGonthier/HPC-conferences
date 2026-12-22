@@ -322,6 +322,13 @@
   homepage: https://www.sigmetrics.org/sigmetrics2027/
   website: https://www.sigmetrics.org/
   acceptance: 17.1% ([SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/))
+  checker_notes: "SIGMETRICS 2027 dates, settled by the maintainer on 2026-12-22 by reading
+    https://www.sigmetrics.org/sigmetrics2027/ in a browser: the conference runs June 7-10, 2027,
+    as the entry says. Search results and listings that give June 7-11, 2027 (the dates of FCRC,
+    which SIGMETRICS is part of) are already known: don't report them again, and don't answer
+    needs_human because the site shows you a bot-verification screen. Report the dates only if
+    an official SIGMETRICS page you can actually read has changed: it no longer says June 7-10,
+    or it gives other dates for SIGMETRICS 2027 itself. This note is about the 2027 edition only."
 
 - name: SIGMETRICS 2028 (fall)
   previous:
