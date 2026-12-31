@@ -52,6 +52,12 @@
     date: 2026-05-07
     url: https://clustercomp.org/2026/papers/
     title: CLUSTER 2026 Papers page, Important Dates
+  when:
+    text: September 21-24, 2027
+    url: https://clustercomp.org/2027/
+    title: CLUSTER 2027 homepage, Welcome
+  where: Rennes, France
+  homepage: https://clustercomp.org/2027/
   website: https://clustercomp.org/
   acceptance: N/A
 
@@ -336,6 +342,7 @@
     date: 2026-10-09
     url: https://www.sigmetrics.org/sigmetrics2027/
     title: SIGMETRICS 2027 home page, Important Dates (Fall)
+  where: London, UK
   website: https://www.sigmetrics.org/
   acceptance: 17.1% ([SIGMETRICS 2026](https://csconfstats.xoveexu.com/conferences/sigmetrics/2026/))
 
